@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВПР 4 класс — Чтение | Интерактивный тренажёр</title>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.0/index.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#B47EF9;--primary-light:#D4B5FF;--primary-dark:#9B59D4;
+--success:#7BC8A4;--error:#FF7B7B;--warning:#FFB86C;
+--bg:#FFF5F9;--card:#FFFFFF;--text:#4A3663;--text-light:#8B7BA0;
+--shadow:0 8px 32px rgba(180,126,249,0.12);
+--radius:16px;
+}
+body{font-family:'Nunito',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;
+background-color:#FFF5F9;
+background-image:
+  radial-gradient(circle at 10% 20%,rgba(255,182,206,0.3) 0%,transparent 50%),
+  radial-gradient(circle at 90% 80%,rgba(180,126,249,0.2) 0%,transparent 50%),
+  radial-gradient(circle at 50% 50%,rgba(255,218,185,0.2) 0%,transparent 60%),
+  radial-gradient(circle at 80% 20%,rgba(135,206,250,0.15) 0%,transparent 40%),
+  radial-gradient(circle at 20% 80%,rgba(144,238,144,0.15) 0%,transparent 40%);
+background-attachment:fixed;
+}
+body::before{
+content:'';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;
+background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ctext y='20' font-size='14' opacity='0.06'%3E♥%3C/text%3E%3Ctext x='40' y='50' font-size='10' opacity='0.05'%3E★%3C/text%3E%3Ctext x='15' y='70' font-size='12' opacity='0.04'%3E♡%3C/text%3E%3C/svg%3E");
+background-size:80px 80px;
+}
+.app{max-width:1200px;margin:0 auto;padding:20px}
+header{text-align:center;padding:30px 20px;position:relative}
+header h1{font-size:2.2em;background:linear-gradient(135deg,var(--primary),#FF6B9D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;margin-bottom:8px}
+header p{color:var(--text-light);font-size:1.05em}
+.stats-bar{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:20px 0}
+.stat-item{background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);padding:12px 24px;border-radius:50px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;font-weight:600;border:1px solid rgba(255,255,255,0.5)}
+.stat-item .icon{font-size:1.3em}
+.stat-item .val{color:var(--primary)}
+
+.start-screen{text-align:center;padding:60px 20px;animation:fadeUp .6s ease}
+.start-screen h2{font-size:1.8em;margin-bottom:12px;color:var(--text)}
+.start-screen p{color:var(--text-light);margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7}
+.start-btn{background:linear-gradient(135deg,var(--primary),#FF6B9D);color:#fff;border:none;padding:18px 48px;font-size:1.2em;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;transition:all .3s;box-shadow:0 6px 24px rgba(180,126,249,0.3)}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(180,126,249,0.4)}
+
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:30px}
+.task-card{background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .3s;box-shadow:var(--shadow);position:relative;overflow:hidden;border:2px solid transparent}
+.task-card:hover{transform:translateY(-4px);border-color:var(--primary-light)}
+.task-card.completed{border-color:var(--success)}
+.task-card.completed::after{content:'✓';position:absolute;top:12px;right:12px;background:var(--success);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em}
+.task-card .task-num{background:linear-gradient(135deg,var(--primary),#FF6B9D);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95em;margin-bottom:12px}
+.task-card .task-title{font-weight:700;font-size:1.05em;margin-bottom:6px}
+.task-card .task-desc{color:var(--text-light);font-size:.88em}
+
+.reading-screen{display:none;animation:fadeUp .5s ease}
+.back-btn{background:none;border:2px solid var(--primary);color:var(--primary);padding:10px 24px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;font-size:.95em;transition:all .3s;margin-bottom:20px;display:inline-flex;align-items:center;gap:6px}
+.back-btn:hover{background:var(--primary);color:#fff}
+.text-card{background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);margin-bottom:24px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.6)}
+.text-card .text-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.text-card .text-header .emoji{font-size:2.5em}
+.text-card .text-header h2{font-size:1.5em;color:var(--primary)}
+.text-card .passage{font-size:1.08em;line-height:1.85;color:var(--text)}
+.illustration{width:100%;max-width:500px;margin:20px auto;display:block;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+
+.questions-section{margin-top:20px}
+.question-block{background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:20px;transition:all .3s;border:1px solid rgba(255,255,255,0.6)}
+.question-block.correct{border-left:4px solid var(--success);background:rgba(123,200,164,0.1)}
+.question-block.wrong{border-left:4px solid var(--error);background:rgba(255,123,123,0.1)}
+.question-block .q-num{color:var(--primary);font-weight:700;margin-bottom:8px;font-size:.95em}
+.question-block .q-text{font-size:1.1em;font-weight:600;margin-bottom:14px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{padding:14px 20px;border:2px solid #E8ECF4;border-radius:12px;cursor:pointer;transition:all .25s;font-size:1em;display:flex;align-items:center;gap:10px;background:rgba(250,251,255,0.8)}
+.option:hover{border-color:var(--primary-light);background:rgba(237,232,255,0.8)}
+.option.selected{border-color:var(--primary);background:rgba(237,232,255,0.9)}
+.option.correct-answer{border-color:var(--success);background:rgba(123,200,164,0.15)}
+.option.wrong-answer{border-color:var(--error);background:rgba(255,123,123,0.15)}
+.option .opt-letter{background:var(--primary);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0}
+.option.correct-answer .opt-letter{background:var(--success)}
+.option.wrong-answer .opt-letter{background:var(--error)}
+.option.disabled{pointer-events:none;opacity:.85}
+.feedback{margin-top:10px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:.92em;display:none}
+.feedback.show{display:block}
+.feedback.correct-fb{background:rgba(123,200,164,0.15);color:#2E7D32}
+.feedback.wrong-fb{background:rgba(255,123,123,0.15);color:#C62828}
+
+.nav-buttons{display:flex;justify-content:space-between;margin-top:30px;gap:12px;flex-wrap:wrap}
+.nav-btn{padding:14px 32px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;font-size:1em;transition:all .3s;border:none}
+.nav-btn.primary{background:linear-gradient(135deg,var(--primary),#FF6B9D);color:#fff;box-shadow:0 4px 16px rgba(180,126,249,0.3)}
+.nav-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(180,126,249,0.4)}
+.nav-btn.secondary{background:rgba(255,255,255,0.9);color:var(--primary);border:2px solid var(--primary)}
+.nav-btn.secondary:hover{background:var(--primary);color:#fff}
+.nav-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+.results-screen{text-align:center;padding:40px 20px;animation:fadeUp .6s ease}
+.results-circle{width:180px;height:180px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:30px auto;position:relative}
+.results-circle .score{font-size:2.8em;font-weight:800;color:#fff}
+.results-circle .label{color:rgba(255,255,255,.9);font-size:.9em}
+.results-message{font-size:1.4em;font-weight:700;margin:20px 0}
+.results-detail{color:var(--text-light);margin-bottom:30px;font-size:1.05em}
+.task-results{max-width:600px;margin:20px auto;text-align:left}
+.task-result-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,0.9);border-radius:12px;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border:1px solid rgba(255,255,255,0.5)}
+.task-result-item .tr-title{font-weight:600;font-size:.95em}
+.task-result-item .tr-score{font-weight:700;font-size:.95em}
+
+.progress-container{background:rgba(232,236,244,0.6);border-radius:50px;height:8px;margin:20px 0;overflow:hidden;backdrop-filter:blur(5px)}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),#FF6B9D);border-radius:50px;transition:width .5s ease}
+
+.confetti-piece{position:fixed;width:10px;height:10px;border-radius:2px;animation:confettiFall 3s ease-out forwards;pointer-events:none;z-index:9999}
+@keyframes confettiFall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:600px){
+header h1{font-size:1.6em}
+.text-card{padding:20px}
+.text-card .passage{font-size:1em}
+.question-block{padding:18px}
+.task-grid{grid-template-columns:1fr}
+.stats-bar{gap:10px}
+.stat-item{padding:8px 16px;font-size:.9em}
+}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:4px}
+
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn .3s;backdrop-filter:blur(4px)}
+.modal{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-radius:var(--radius);padding:30px;max-width:400px;width:90%;text-align:center;animation:scaleUp .3s ease;border:1px solid rgba(255,255,255,0.6)}
+.modal h3{font-size:1.3em;margin-bottom:12px}
+.modal p{color:var(--text-light);margin-bottom:20px}
+.modal-buttons{display:flex;gap:10px;justify-content:center}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleUp{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Floating decorations */
+.float-deco{position:fixed;pointer-events:none;z-index:-1;opacity:0.08;font-size:2em;animation:floatAnim 20s infinite linear}
+@keyframes floatAnim{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const tasks=[
+{id:1,title:"My pet",emoji:"🐱",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/16abcc46f-6b91-4cb4-9c3c-cb370dd1b48a.png",
+text:"I have a cat named Fluffy. She is white with black spots. Fluffy loves to play with her ball. Every morning, she jumps on my bed to wake me up. She likes eating fish and drinking milk. In the evening, we sit together and watch TV. Fluffy is my best friend.",
+questions:[
+{q:"What is the name of the cat?",opts:["Fluffy","Whiskers","Mittens"],ans:0},
+{q:"What colour is Fluffy?",opts:["White","Black","White with black spots"],ans:2},
+{q:"What does Fluffy like to play with?",opts:["Toy mouse","Feather","Ball"],ans:2},
+{q:"What does Fluffy like to eat?",opts:["Fish and milk","Meat and vegetables","Cookies and milk"],ans:0}
+]},
+{id:2,title:"My family",emoji:"👨‍👩‍👧‍👦",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1446b4c66-2bd6-47be-9f4e-7d2d1db60de7.png",
+text:"There are four people in my family. My dad is a teacher. He reads books every evening. My mum is a doctor. She works at a big hospital. I have a little sister. Her name is Anna. She is six years old. We like to play board games together on Sundays.",
+questions:[
+{q:"How many people are in the family?",opts:["Three","Four","Five"],ans:1},
+{q:"What is the dad's job?",opts:["Doctor","Teacher","Driver"],ans:1},
+{q:"Where does mum work?",opts:["At a school","At a shop","At a hospital"],ans:2},
+{q:"What do they do on Sundays?",opts:["Watch films","Play board games","Go to the park"],ans:1}
+]},
+{id:3,title:"My school",emoji:"🏫",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1d451a188-276a-41ce-975d-68735942fcf5.png",
+text:"My school is very big and beautiful. It has three floors and a large playground. My classroom is on the second floor. I have many friends at school. We study English, Maths, and Music. My favourite subject is Music because I love singing songs.",
+questions:[
+{q:"How many floors does the school have?",opts:["Two","Three","Four"],ans:1},
+{q:"Where is the classroom?",opts:["First floor","Second floor","Third floor"],ans:1},
+{q:"What subjects do they study?",opts:["English, Maths, Music","English, Art, Science","Maths, Music, PE"],ans:0},
+{q:"What is the favourite subject?",opts:["English","Maths","Music"],ans:2}
+]},
+{id:4,title:"Summer holiday",emoji:"🏖️",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/131749631-4b58-47f1-9c55-5929581e5511.png",
+text:"Last summer I went to the sea with my family. We stayed in a small hotel near the beach. The water was warm and blue. I swam every day and built sandcastles. In the evening, we ate ice cream and walked along the shore. It was the best holiday ever!",
+questions:[
+{q:"Where did the family go?",opts:["To the mountains","To the sea","To the forest"],ans:1},
+{q:"What was the water like?",opts:["Cold and green","Warm and blue","Cold and blue"],ans:1},
+{q:"What did the child build?",opts:["Sandcastles","A boat","A house"],ans:0},
+{q:"What did they eat in the evening?",opts:["Pizza","Ice cream","Fish"],ans:1}
+]},
+{id:5,title:"My best friend",emoji:"🚴",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1d12eb1a6-1698-43e6-bffb-99b38c503478.png",
+text:"My best friend is Tom. We are in the same class. Tom has short brown hair and blue eyes. He is very funny and kind. After school, we ride our bikes in the park. Tom is good at drawing. He often draws pictures for me. I am happy to have such a great friend.",
+questions:[
+{q:"What is the friend's name?",opts:["Tim","Tom","Ted"],ans:1},
+{q:"What colour are Tom's eyes?",opts:["Green","Brown","Blue"],ans:2},
+{q:"What do they do after school?",opts:["Play football","Ride bikes","Read books"],ans:1},
+{q:"What is Tom good at?",opts:["Singing","Dancing","Drawing"],ans:2}
+]},
+{id:6,title:"At the zoo",emoji:"🦜",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1e92cd793-ffe0-41ab-b906-8db053e9af7a.png",
+text:"Last Sunday we visited the city zoo. There were many animals there. I saw elephants, giraffes, and monkeys. The monkeys were jumping from tree to tree. My favourite animal was the colourful parrot. It could say \"Hello!\" We also had lunch at the zoo café. I had a sandwich and juice.",
+questions:[
+{q:"When did they visit the zoo?",opts:["Last Saturday","Last Sunday","Last Monday"],ans:1},
+{q:"What were the monkeys doing?",opts:["Sleeping","Eating","Jumping from tree to tree"],ans:2},
+{q:"What was the favourite animal?",opts:["Elephant","Giraffe","Parrot"],ans:2},
+{q:"What did the child have for lunch?",opts:["Pizza and tea","Sandwich and juice","Soup and water"],ans:1}
+]},
+{id:7,title:"Birthday party",emoji:"🎂",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/14423d361-0b7d-4374-aa99-938dbd8ca1cf.png",
+text:"Yesterday was my birthday. I turned nine years old. My mum made a big chocolate cake with ten candles. All my friends came to the party. We played games, sang songs, and danced. I got wonderful presents: a new book, a puzzle, and a toy car. It was a fantastic day!",
+questions:[
+{q:"How old did the child turn?",opts:["Eight","Nine","Ten"],ans:1},
+{q:"What kind of cake was it?",opts:["Vanilla cake","Fruit cake","Chocolate cake"],ans:2},
+{q:"What did they do at the party?",opts:["Watched TV","Played games and danced","Read books"],ans:1},
+{q:"Which present is NOT mentioned?",opts:["A book","A puzzle","A ball"],ans:2}
+]},
+{id:8,title:"Favourite food",emoji:"🍳",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1d9780e9b-960d-4d97-b43f-539893a224a7.png",
+text:"I love food! My favourite meal is breakfast. Every morning I eat porridge with berries and drink hot chocolate. For lunch, I usually have soup and a sandwich. My mum cooks very well. On weekends, she makes pancakes with honey. I also like fruits, especially apples and bananas.",
+questions:[
+{q:"What is the favourite meal?",opts:["Lunch","Dinner","Breakfast"],ans:2},
+{q:"What does the child drink in the morning?",opts:["Juice","Hot chocolate","Tea"],ans:1},
+{q:"What does mum make on weekends?",opts:["Cookies","Pancakes with honey","Pie"],ans:1},
+{q:"Which fruits are mentioned?",opts:["Oranges and pears","Apples and bananas","Grapes and strawberries"],ans:1}
+]},
+{id:9,title:"Spring",emoji:"🪁",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/11616b1a6-2a26-4f6a-a897-965b91939221.png",
+text:"Spring is my favourite season. The sun shines brightly and the days become longer. Flowers bloom in the garden — red, yellow, and pink. Birds sing in the trees. I like to fly a kite in the park when it is windy. In spring, we celebrate Easter and paint beautiful eggs.",
+questions:[
+{q:"What is the favourite season?",opts:["Summer","Autumn","Spring"],ans:2},
+{q:"What colours are the flowers?",opts:["Red, yellow, pink","Blue, white, red","Yellow, orange, pink"],ans:0},
+{q:"What does the child do when it is windy?",opts:["Rides a bike","Flies a kite","Plays football"],ans:1},
+{q:"What holiday is celebrated in spring?",opts:["Christmas","New Year","Easter"],ans:2}
+]},
+{id:10,title:"My room",emoji:"📚",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/106f2084d-39b7-42a6-bd4d-59910fa7ef0f.png",
+text:"I have a nice room. It is painted light blue. There is a comfortable bed near the window. On my desk, I keep my books, a lamp, and my laptop. I have a big bookshelf with many storybooks. My favourite toy is a teddy bear. It sits on my pillow every night. I love my room!",
+questions:[
+{q:"What colour is the room?",opts:["Light green","Light blue","Light yellow"],ans:1},
+{q:"Where is the bed?",opts:["Near the door","Near the window","Near the desk"],ans:1},
+{q:"What is on the desk?",opts:["Books, a lamp, and a laptop","Books and a teddy bear","A lamp and a puzzle"],ans:0},
+{q:"Where does the teddy bear sit?",opts:["On the desk","On the shelf","On the pillow"],ans:2}
+]},
+{id:11,title:"At the park",emoji:"🛝",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/133d2dff3-79b1-4996-aeae-6079d558ee31.png",
+text:"There is a wonderful park near my house. It has a big playground with swings and a slide. Many children play there after school. There is also a small lake with ducks. I like to feed the ducks with bread. In summer, we have picnics on the green grass with my family.",
+questions:[
+{q:"Where is the park?",opts:["Far from the house","Near the house","In the city centre"],ans:1},
+{q:"What is in the playground?",opts:["Swings and a slide","A seesaw and a merry-go-round","A sandbox and swings"],ans:0},
+{q:"What does the child feed the ducks with?",opts:["Seeds","Bread","Fish"],ans:1},
+{q:"What do they do in summer?",opts:["Swim in the lake","Have picnics","Play football"],ans:1}
+]},
+{id:12,title:"My hobby",emoji:"🎨",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1bc92ba25-0bd2-4c01-94e0-89f5b7f4142b.png",
+text:"My hobby is painting. I started painting when I was five years old. I use watercolours and paints. I like to paint flowers, trees, and animals. My teacher says I am very talented. Every Saturday, I go to an art class. Last month, I won a prize in a school art competition!",
+questions:[
+{q:"When did the child start painting?",opts:["At four","At five","At six"],ans:1},
+{q:"What does the child paint?",opts:["Cars and houses","Flowers, trees, and animals","People and cities"],ans:1},
+{q:"When does the child go to art class?",opts:["Every Monday","Every Saturday","Every Sunday"],ans:1},
+{q:"What happened last month?",opts:["Lost a competition","Won a prize","Started a new class"],ans:1}
+]},
+{id:13,title:"Christmas",emoji:"🎄",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/19d7c436d-3c3b-475c-b3c8-8a06e69e4eb8.png",
+text:"Christmas is my favourite holiday. We decorate a big Christmas tree with lights and ornaments. My family exchanges presents on Christmas morning. We have a big dinner with turkey, potatoes, and salad. After dinner, we watch a special film together. I always feel so happy during Christmas!",
+questions:[
+{q:"What do they put on the tree?",opts:["Toys and balls","Lights and ornaments","Ribbons and stars"],ans:1},
+{q:"When do they exchange presents?",opts:["On Christmas Eve","On Christmas morning","On New Year"],ans:1},
+{q:"What do they have for dinner?",opts:["Pizza and pasta","Turkey, potatoes, and salad","Fish and rice"],ans:1},
+{q:"What do they do after dinner?",opts:["Play games","Sing songs","Watch a film"],ans:2}
+]},
+{id:14,title:"At the shop",emoji:"🛒",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/14620b9b3-99d5-4df5-ac6d-ae750bc70d32.png",
+text:"On Saturdays, I go to the supermarket with my mum. We buy food for the whole week. I help mum to find things on the shelves. We always buy bread, milk, eggs, and fresh vegetables. My job is to put things in the shopping cart. After shopping, we sometimes buy ice cream at a small café nearby.",
+questions:[
+{q:"When do they go to the supermarket?",opts:["On Fridays","On Saturdays","On Sundays"],ans:1},
+{q:"Who does the child go with?",opts:["Dad","Grandma","Mum"],ans:2},
+{q:"What is the child's job?",opts:["To pay for things","To put things in the cart","To carry bags"],ans:1},
+{q:"What do they sometimes buy after shopping?",opts:["Chocolate","Ice cream","Juice"],ans:1}
+]},
+{id:15,title:"My dog",emoji:"🐕",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1bfb2d54f-d7c0-47bf-a303-2ff1081c8cfd.png",
+text:"I have a wonderful dog named Rex. He is a big brown dog with a fluffy tail. Rex is very friendly and playful. Every afternoon, I take him for a walk in the park. He loves to run and catch his ball. Rex sleeps in a small house in the garden. He is part of our family.",
+questions:[
+{q:"What is the dog's name?",opts:["Rex","Max","Ricky"],ans:0},
+{q:"What colour is Rex?",opts:["Black","Brown","White"],ans:1},
+{q:"When does the child walk the dog?",opts:["In the morning","In the afternoon","In the evening"],ans:1},
+{q:"Where does Rex sleep?",opts:["In the house","In the garden","In the bedroom"],ans:1}
+]},
+{id:16,title:"My garden",emoji:"🌷",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/16ed07c74-a460-4bc3-a17c-e3f858bd4497.png",
+text:"We have a beautiful garden behind our house. My mum grows roses, tulips, and daisies. There is also a small vegetable patch with carrots and tomatoes. I help mum water the plants every evening. In summer, butterflies and bees visit our garden. I love spending time there on sunny days.",
+questions:[
+{q:"Where is the garden?",opts:["In front of the house","Behind the house","Next to the house"],ans:1},
+{q:"What flowers does mum grow?",opts:["Roses, tulips, daisies","Roses, lilies, orchids","Tulips, daisies, sunflowers"],ans:0},
+{q:"What grows in the vegetable patch?",opts:["Potatoes and onions","Carrots and tomatoes","Cucumbers and peppers"],ans:1},
+{q:"When does the child water the plants?",opts:["In the morning","In the afternoon","In the evening"],ans:2}
+]},
+{id:17,title:"Swimming",emoji:"🏊",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1e7b45ac7-8530-49fc-ae12-ba931aa6f837.png",
+text:"I go swimming every Wednesday and Friday. My swimming lessons are at four o'clock in the afternoon. My coach is very nice and patient. I can swim freestyle and backstroke now. Last month, I swam across the whole pool for the first time! Swimming makes me strong and healthy.",
+questions:[
+{q:"How often does the child go swimming?",opts:["Once a week","Twice a week","Three times a week"],ans:1},
+{q:"When are the swimming lessons?",opts:["In the morning","At noon","At four o'clock in the afternoon"],ans:2},
+{q:"What strokes can the child swim?",opts:["Freestyle and breaststroke","Freestyle and backstroke","Butterfly and backstroke"],ans:1},
+{q:"What did the child do last month?",opts:["Won a competition","Swam across the whole pool","Got a new coach"],ans:1}
+]},
+{id:18,title:"My daily routine",emoji:"🪥",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/182fd75df-b1e5-44e1-8231-d734c9bbbe83.png",
+text:"Every morning I wake up at seven o'clock. First, I brush my teeth and wash my face. Then I have breakfast — usually cereal with milk. I go to school at eight. After school, I do my homework and play with my friends. In the evening, I read a book and go to bed at nine.",
+questions:[
+{q:"What time does the child wake up?",opts:["Six o'clock","Seven o'clock","Eight o'clock"],ans:1},
+{q:"What does the child have for breakfast?",opts:["Toast and tea","Cereal with milk","Pancakes"],ans:1},
+{q:"What does the child do after school?",opts:["Watch TV","Do homework and play","Go shopping"],ans:1},
+{q:"What time does the child go to bed?",opts:["Eight o'clock","Nine o'clock","Ten o'clock"],ans:1}
+]},
+{id:19,title:"Playing football",emoji:"⚽",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/10fc67cc9-0396-4aac-adb4-82862696feb0.png",
+text:"I love playing football with my friends. We have a small football team at school. We practise every Tuesday and Thursday after school. My favourite position is striker. I scored three goals in our last match! We won the game 4 to 2. Football is the best sport in the world!",
+questions:[
+{q:"How often do they practise?",opts:["Every Monday","Every Tuesday and Thursday","Every Friday"],ans:1},
+{q:"What is the child's favourite position?",opts:["Goalkeeper","Midfielder","Striker"],ans:2},
+{q:"How many goals did the child score?",opts:["One","Two","Three"],ans:2},
+{q:"What was the final score?",opts:["3 to 1","4 to 2","5 to 3"],ans:1}
+]},
+{id:20,title:"My town",emoji:"🌳",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/16b5a19e2-1439-416e-80b4-60795d3b682e.png",
+text:"I live in a small and cosy town. There are many colourful houses and green trees. We have a library, a cinema, and a sports centre. My favourite place is the park with a small river. On weekends, families come there to walk and relax. I love my town because it is quiet and friendly.",
+questions:[
+{q:"What kind of town is it?",opts:["Big and busy","Small and cosy","Large and modern"],ans:1},
+{q:"What buildings are in the town?",opts:["Library, cinema, sports centre","School, hospital, shop","Library, museum, café"],ans:0},
+{q:"What is the child's favourite place?",opts:["The cinema","The library","The park"],ans:2},
+{q:"Why does the child love the town?",opts:["It is big","It is quiet and friendly","It has many shops"],ans:1}
+]},
+{id:21,title:"At the cinema",emoji:"🎬",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1247379ba-df22-49e7-8ac7-fca6b6a1bfac.png",
+text:"Last Friday I went to the cinema with my family. We watched a funny cartoon about talking animals. I ate popcorn and drank orange juice. The seats were very soft and comfortable. After the film, we took photos near the cinema entrance. It was a wonderful evening!",
+questions:[
+{q:"When did they go to the cinema?",opts:["Last Saturday","Last Friday","Last Sunday"],ans:1},
+{q:"What did they watch?",opts:["An action film","A funny cartoon","A documentary"],ans:1},
+{q:"What did the child eat?",opts:["Pizza","Popcorn","Chocolate"],ans:1},
+{q:"What did they do after the film?",opts:["Went home","Took photos","Ate dinner"],ans:1}
+]},
+{id:22,title:"My bicycle",emoji:"🚲",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1247e84cb-6b39-4eb7-8d9b-1235f634c33f.png",
+text:"I got a new bicycle for my birthday. It is blue with pink wheels. At first, I was afraid to ride it. My dad helped me and held the back of the seat. After a few days, I could ride it by myself! Now I ride my bike every weekend in the park. I always wear my helmet for safety.",
+questions:[
+{q:"What colour is the bicycle?",opts:["Pink with blue wheels","Blue with pink wheels","Green with red wheels"],ans:1},
+{q:"Who helped the child learn to ride?",opts:["Mum","Dad","Brother"],ans:1},
+{q:"When does the child ride the bike now?",opts:["Every day","Every weekend","Every evening"],ans:1},
+{q:"What does the child wear for safety?",opts:["Gloves","A helmet","Knee pads"],ans:1}
+]},
+{id:23,title:"Snow day",emoji:"❄️",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1a08ba048-a8c7-4b68-99a5-3c810fd2d34f.png",
+text:"Yesterday it snowed all night. In the morning, everything was white and beautiful. I put on my warm coat, hat, and gloves. My friends and I went outside to play. We built a big snowman with a carrot nose. Then we had a snowball fight. After playing, we drank hot cocoa at home.",
+questions:[
+{q:"When did it snow?",opts:["All day","All night","In the morning"],ans:1},
+{q:"What did they build?",opts:["A snow fort","A snowman","An igloo"],ans:1},
+{q:"What did the snowman have for a nose?",opts:["A button","A carrot","A stone"],ans:1},
+{q:"What did they drink after playing?",opts:["Tea","Hot cocoa","Juice"],ans:1}
+]},
+{id:24,title:"My favourite teacher",emoji:"👩‍🏫",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/15f74e33b-fcf0-4471-bb5a-8feafb471629.png",
+text:"My favourite teacher is Mrs Green. She teaches English. She is always kind and patient. Mrs Green reads us stories before lunch. She makes learning fun with games and songs. She also gives us stickers when we do well. All the children in our class love her very much.",
+questions:[
+{q:"What subject does Mrs Green teach?",opts:["Maths","English","Science"],ans:1},
+{q:"When does she read stories?",opts:["Before lunch","After lunch","At the end of the day"],ans:0},
+{q:"How does she make learning fun?",opts:["With homework","With games and songs","With tests"],ans:1},
+{q:"What does she give as a reward?",opts:["Candy","Stickers","Toys"],ans:1}
+]},
+{id:25,title:"Rainy day",emoji:"🌧️",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1ae2b8901-d1cf-4bcb-9f26-6426718397a5.png",
+text:"Today is a rainy day. I cannot go outside to play. But I don't feel sad. I read my favourite book and drank hot chocolate with my mum. We also played a board game together. In the afternoon, a beautiful rainbow appeared in the sky. I love rainy days because they are cozy.",
+questions:[
+{q:"What can't the child do today?",opts:["Watch TV","Go outside to play","Read a book"],ans:1},
+{q:"What did they drink?",opts:["Tea","Hot chocolate","Juice"],ans:1},
+{q:"What appeared in the afternoon?",opts:["Snow","A rainbow","Sunshine"],ans:1},
+{q:"How does the child feel about rainy days?",opts:["Sad","Bored","They love them because they are cozy"],ans:2}
+]},
+{id:26,title:"My neighbour",emoji:"🍪",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1878b3d54-e448-47b6-8ffd-b6dd36bcf129.png",
+text:"My neighbour is Mrs Baker. She is a very kind lady. Every week, she bakes cookies and shares them with the whole street. Her chocolate chip cookies are the best! She also has a beautiful garden with many flowers. Sometimes I help her water the plants. I love visiting Mrs Baker.",
+questions:[
+{q:"What is the neighbour's name?",opts:["Mrs Baker","Mrs Green","Mrs Smith"],ans:0},
+{q:"What does she bake every week?",opts:["Bread","Cookies","Cake"],ans:1},
+{q:"What kind of cookies are the best?",opts:["Oatmeal","Chocolate chip","Sugar"],ans:1},
+{q:"What does the child help with?",opts:["Baking","Watering the plants","Cleaning"],ans:1}
+]},
+{id:27,title:"Autumn",emoji:"🍂",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/137974744-475d-4d0c-bcd8-ea187463605d.png",
+text:"Autumn is a beautiful season. The leaves turn yellow, orange, and red. I love jumping in big piles of leaves. We pick apples from the trees in our garden. My mum makes delicious apple pie. In autumn, it gets colder, so I wear a warm sweater and boots. I also collect pretty leaves for my school project.",
+questions:[
+{q:"What colours do the leaves turn?",opts:["Yellow, orange, red","Green, blue, purple","Yellow, green, brown"],ans:0},
+{q:"What do they pick from the trees?",opts:["Pears","Apples","Cherries"],ans:1},
+{q:"What does mum make?",opts:["Apple juice","Apple pie","Apple cake"],ans:1},
+{q:"What does the child collect for school?",opts:["Stones","Pretty leaves","Flowers"],ans:1}
+]},
+{id:28,title:"My music box",emoji:"🎵",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/1da414c0f-e5b7-4164-b008-a3e5991ac1e5.png",
+text:"I have a special music box. My grandmother gave it to me when I was five. It has a beautiful ballerina inside. When I turn the key, the ballerina spins and plays a lovely melody. I keep the music box on my bedside table. It helps me fall asleep at night. I treasure it very much.",
+questions:[
+{q:"Who gave the child the music box?",opts:["Mum","Grandmother","Aunt"],ans:1},
+{q:"What is inside the music box?",opts:["A dancer","A ballerina","A singer"],ans:1},
+{q:"Where does the child keep it?",opts:["On the desk","On the bookshelf","On the bedside table"],ans:2},
+{q:"How does it help the child?",opts:["With homework","Fall asleep","Wake up"],ans:1}
+]},
+{id:29,title:"At the beach",emoji:"🏖️",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/13fc1d159-3adf-4fca-89b5-726eddb81395.png",
+text:"On Sunday, we went to the beach. The sun was shining and the sand was warm. I built a big sandcastle near the water. I also collected beautiful seashells — white, pink, and purple. My dad and I swam in the gentle waves. We ate sandwiches and watermelon for lunch. It was a perfect day!",
+questions:[
+{q:"When did they go to the beach?",opts:["On Saturday","On Sunday","On Friday"],ans:1},
+{q:"What did the child build?",opts:["A sand tower","A big sandcastle","A sand bridge"],ans:1},
+{q:"What colours were the seashells?",opts:["Red, blue, green","White, pink, purple","Yellow, orange, white"],ans:1},
+{q:"What did they eat for lunch?",opts:["Pizza and juice","Sandwiches and watermelon","Burgers and soda"],ans:1}
+]},
+{id:30,title:"My grandmother",emoji:"👵",
+image:"https://image.qwenlm.ai/public_source/a2157c65-b4d0-48ad-8c70-04cc8e6d1ed2/15bd8d737-f5b0-4b91-923a-5abebf26afde.png",
+text:"I love visiting my grandmother. She lives in a small house with a garden full of flowers. She always has fresh cookies ready when I arrive. She tells me wonderful stories about when she was young. We also bake together and make star-shaped cookies. My grandmother's hugs are the warmest in the world.",
+questions:[
+{q:"What is in grandmother's garden?",opts:["Vegetables","Flowers","Trees"],ans:1},
+{q:"What is ready when the child arrives?",opts:["Cake","Fresh cookies","Tea"],ans:1},
+{q:"What does grandmother tell?",opts:["Jokes","Stories about when she was young","Fairy tales"],ans:1},
+{q:"What shape are the cookies they make together?",opts:["Round","Star-shaped","Heart-shaped"],ans:1}
+]}
+];
+
+let state={screen:'start',currentTask:-1,answers:{},showResults:false};
+const letters=['A','B','C'];
+
+function render(){
+const app=document.getElementById('app');
+if(state.screen==='start')renderStart(app);
+else if(state.screen==='tasks')renderTasks(app);
+else if(state.screen==='reading')renderReading(app);
+else if(state.screen==='results')renderResults(app);
+}
+
+function renderStart(app){
+app.innerHTML=`
+<div class="start-screen">
+<div style="font-size:4em;margin-bottom:20px">📖✨</div>
+<h2>ВПР 4 класс — Reading</h2>
+<p>Интерактивный тренажёр по чтению на английском языке.<br>
+30 вариантов заданий с иллюстрациями. Прочитайте текст и выберите правильный ответ на каждый вопрос.</p>
+<button class="start-btn" onclick="state.screen='tasks';render()">Начать тренировку 🚀</button>
+</div>`;
+}
+
+function renderTasks(app){
+const completed=Object.keys(state.answers).filter(id=>state.answers[id].every(a=>a.selected!==undefined)).length;
+const total=tasks.length;
+app.innerHTML=`
+<header>
+<h1>📖 ВПР 4 класс — Reading</h1>
+<p>Выберите задание для тренировки</p>
+</header>
+<div class="stats-bar">
+<div class="stat-item"><span class="icon">📝</span> Выполнено: <span class="val">${completed}/${total}</span></div>
+<div class="stat-item"><span class="icon">⭐</span> Баллов: <span class="val">${getTotalScore()}/${total*4}</span></div>
+</div>
+<div class="progress-container"><div class="progress-bar" style="width:${(completed/total)*100}%"></div></div>
+<div class="task-grid">
+${tasks.map(t=>{
+const ans=state.answers[t.id];
+const done=ans&&ans.every(a=>a.selected!==undefined);
+return`<div class="task-card${done?' completed':''}" onclick="openTask(${t.id})">
+<div class="task-num">${t.id}</div>
+<div class="task-title">${t.emoji} ${t.title}</div>
+<div class="task-desc">${done?'Выполнено ✓':'Нажмите для начала'}</div>
+</div>`;
+}).join('')}
+</div>`;
+}
+
+function openTask(id){
+state.currentTask=tasks.find(t=>t.id===id);
+state.showResults=false;
+state.screen='reading';
+render();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderReading(app){
+const t=state.currentTask;
+if(!t){state.screen='tasks';render();return;}
+if(!state.answers[t.id])state.answers[t.id]=t.questions.map(()=>({selected:undefined}));
+const ans=state.answers[t.id];
+const allAnswered=ans.every(a=>a.selected!==undefined);
+const taskIdx=tasks.indexOf(t);
+
+app.innerHTML=`
+<header>
+<h1>📖 ВПР 4 класс — Reading</h1>
+<p>Задание ${t.id} из ${tasks.length}</p>
+</header>
+<div class="progress-container"><div class="progress-bar" style="width:${(Object.keys(state.answers).filter(id=>state.answers[id].every(a=>a.selected!==undefined)).length/tasks.length)*100}%"></div></div>
+<button class="back-btn" onclick="state.screen='tasks';render()">← Назад к заданиям</button>
+
+<div class="text-card">
+<div class="text-header">
+<span class="emoji">${t.emoji}</span>
+<h2>${t.title}</h2>
+</div>
+<img class="illustration" src="${t.image}" alt="${t.title}" loading="lazy">
+<p class="passage">${t.text}</p>
+</div>
+
+<div class="questions-section">
+${t.questions.map((q,qi)=>{
+const a=ans[qi];
+const isAnswered=a.selected!==undefined;
+const isCorrect=isAnswered&&a.selected===q.ans;
+return`<div class="question-block${isAnswered?(isCorrect?' correct':' wrong'):''}" id="qb${qi}">
+<div class="q-num">Вопрос ${qi+1} из 4</div>
+<div class="q-text">${q.q}</div>
+<div class="options">
+${q.opts.map((opt,oi)=>{
+let cls='option';
+if(isAnswered){
+cls+=' disabled';
+if(oi===q.ans)cls+=' correct-answer';
+else if(oi===a.selected&&oi!==q.ans)cls+=' wrong-answer';
+}
+return`<div class="${cls}" onclick="selectOption(${qi},${oi})">
+<span class="opt-letter">${letters[oi]}</span>
+<span>${opt}</span>
+</div>`;
+}).join('')}
+</div>
+<div class="feedback${isAnswered?' show':''}${isAnswered?(isCorrect?' correct-fb':' wrong-fb'):''}">
+${isAnswered?(isCorrect?'✅ Правильно! Отличная работа!':'❌ Неправильно. Правильный ответ: '+letters[q.ans]+'. '+q.opts[q.ans]):''}
+</div>
+</div>`;
+}).join('')}
+</div>
+
+<div class="nav-buttons">
+<button class="nav-btn secondary" onclick="state.screen='tasks';render()">← К списку заданий</button>
+${allAnswered?'<button class="nav-btn primary" onclick="showTaskResults()">Проверить ответы ✓</button>':''}
+${taskIdx<tasks.length-1?`<button class="nav-btn primary" onclick="openTask(${t.id+1})">Следующее задание →</button>`:''}
+</div>`;
+}
+
+function selectOption(qi,oi){
+const t=state.currentTask;
+if(state.answers[t.id][qi].selected!==undefined)return;
+state.answers[t.id][qi].selected=oi;
+render();
+setTimeout(()=>{
+const el=document.getElementById('qb'+qi);
+if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+},100);
+}
+
+function showTaskResults(){
+const t=state.currentTask;
+const ans=state.answers[t.id];
+let correct=0;
+t.questions.forEach((q,qi)=>{if(ans[qi].selected===q.ans)correct++;});
+const pct=Math.round(correct/4*100);
+let color,emoji,msg;
+if(pct===100){color='#7BC8A4';emoji='🏆';msg='Превосходно! Все ответы правильные!';}
+else if(pct>=75){color='#8BC34A';emoji='🌟';msg='Отлично! Почти всё правильно!';}
+else if(pct>=50){color='#FFB86C';emoji='👍';msg='Хорошо! Но можно лучше!';}
+else{color='#FF7B7B';emoji='📚';msg='Нужно ещё попрактиковаться!';}
+
+const modal=document.createElement('div');
+modal.className='modal-overlay';
+modal.id='resultModal';
+modal.innerHTML=`<div class="modal">
+<div style="font-size:3em;margin-bottom:10px">${emoji}</div>
+<h3>${t.emoji} ${t.title}</h3>
+<div style="font-size:2em;font-weight:800;color:${color};margin:16px 0">${correct}/4</div>
+<p>${msg}</p>
+<div class="modal-buttons">
+<button class="nav-btn secondary" onclick="document.getElementById('resultModal').remove()">Закрыть</button>
+${t.id<tasks.length?`<button class="nav-btn primary" onclick="document.getElementById('resultModal').remove();openTask(${t.id+1})">Далее →</button>`:'<button class="nav-btn primary" onclick="document.getElementById(\'resultModal\').remove();state.screen=\'results\';render()">Результаты 🏆</button>'}
+</div>
+</div>`;
+document.body.appendChild(modal);
+
+if(pct===100)launchConfetti();
+}
+
+function renderResults(app){
+const total=tasks.length;
+let totalCorrect=0;
+let completedTasks=0;
+tasks.forEach(t=>{
+const ans=state.answers[t.id];
+const done=ans&&ans.every(a=>a.selected!==undefined);
+if(done)completedTasks++;
+if(ans)ans.forEach((a,qi)=>{if(a.selected===t.questions[qi].ans)totalCorrect++;});
+});
+const pct=Math.round(totalCorrect/(total*4)*100);
+let color,emoji,msg;
+if(pct>=90){color='#7BC8A4';emoji='🏆';msg='Великолепно! Ты настоящий чемпион!';}
+else if(pct>=75){color='#8BC34A';emoji='🌟';msg='Отличный результат! Так держать!';}
+else if(pct>=60){color='#FFB86C';emoji='👍';msg='Хороший результат! Продолжай тренироваться!';}
+else if(pct>=40){color='#6CB4EE';emoji='💪';msg='Неплохо! Но нужно больше практики!';}
+else{color='#FF7B7B';emoji='📚';msg='Не расстраивайся! Попробуй ещё раз!';}
+
+app.innerHTML=`
+<header>
+<h1>🏆 Результаты тренировки</h1>
+</header>
+<div class="results-screen">
+<div class="results-circle" style="background:linear-gradient(135deg,${color},${color}cc)">
+<div class="score">${pct}%</div>
+<div class="label">${totalCorrect} из ${total*4}</div>
+</div>
+<div class="results-message">${emoji} ${msg}</div>
+<div class="results-detail">Выполнено заданий: ${completedTasks} из ${total}</div>
+
+<div class="task-results">
+<h3 style="margin-bottom:12px;font-size:1.1em">Подробности по заданиям:</h3>
+${tasks.map(t=>{
+const ans=state.answers[t.id];
+let correct=0;
+const done=ans&&ans.every(a=>a.selected!==undefined);
+if(ans&&done)ans.forEach((a,qi)=>{if(a.selected===t.questions[qi].ans)correct++;});
+const col=done?(correct===4?'#7BC8A4':correct>=2?'#FFB86C':'#FF7B7B'):'#ccc';
+return`<div class="task-result-item">
+<span class="tr-title">${t.emoji} ${t.id}. ${t.title}</span>
+<span class="tr-score" style="color:${col}">${done?correct+'/4':'—'}</span>
+</div>`;
+}).join('')}
+</div>
+
+<div style="margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<button class="nav-btn primary" onclick="state.screen='tasks';render()">К заданиям 📝</button>
+<button class="nav-btn secondary" onclick="resetAll()">Начать заново 🔄</button>
+</div>
+</div>`;
+
+if(pct>=90)launchConfetti();
+}
+
+function getTotalScore(){
+let s=0;
+tasks.forEach(t=>{
+const ans=state.answers[t.id];
+if(ans)ans.forEach((a,qi)=>{if(a.selected===t.questions[qi].ans)s++;});
+});
+return s;
+}
+
+function resetAll(){
+state.answers={};
+state.currentTask=-1;
+state.showResults=false;
+state.screen='start';
+render();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function launchConfetti(){
+const colors=['#B47EF9','#FF6B9D','#7BC8A4','#FFB86C','#6CB4EE','#E91E63','#FFEB3B','#FF9800'];
+for(let i=0;i<60;i++){
+const c=document.createElement('div');
+c.className='confetti-piece';
+c.style.left=Math.random()*100+'vw';
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+c.style.animationDelay=Math.random()*2+'s';
+c.style.animationDuration=(2+Math.random()*2)+'s';
+c.style.width=(6+Math.random()*8)+'px';
+c.style.height=(6+Math.random()*8)+'px';
+c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+}
+}
+
+// Create floating decorations
+function createFloatingDecos(){
+const symbols=['♥','★','♡','✦','☆','❤'];
+const colors=['rgba(255,182,206,0.5)','rgba(180,126,249,0.4)','rgba(255,218,185,0.5)','rgba(135,206,250,0.4)','rgba(144,238,144,0.4)'];
+for(let i=0;i<15;i++){
+const d=document.createElement('div');
+d.className='float-deco';
+d.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+d.style.left=Math.random()*100+'vw';
+d.style.color=colors[Math.floor(Math.random()*colors.length)];
+d.style.animationDelay=Math.random()*20+'s';
+d.style.animationDuration=(15+Math.random()*15)+'s';
+d.style.fontSize=(1+Math.random()*1.5)+'em';
+document.body.appendChild(d);
+}
+}
+
+createFloatingDecos();
+render();
+</script>
+</body>
+</html>
+
